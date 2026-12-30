@@ -125,7 +125,7 @@ impl TtsProviderAdapter for OpenAiTtsAdapter {
             .send()
             .await
             .map_err(|e| ProviderError::Network {
-                message: format!("send: {e}"),
+                message: format!("send: {}", e.without_url()),
             })?;
 
         let status = resp.status();
@@ -137,7 +137,7 @@ impl TtsProviderAdapter for OpenAiTtsAdapter {
             .and_then(|v| v.to_str().ok())
             .map(|s| s.to_owned());
         let bytes = resp.bytes().await.map_err(|e| ProviderError::Network {
-            message: format!("read body: {e}"),
+            message: format!("read body: {}", e.without_url()),
         })?;
 
         if !status.is_success() {

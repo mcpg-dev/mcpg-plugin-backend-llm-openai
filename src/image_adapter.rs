@@ -154,12 +154,12 @@ impl ImageProviderAdapter for OpenAiImageAdapter {
             .send()
             .await
             .map_err(|e| ProviderError::Network {
-                message: format!("send: {e}"),
+                message: format!("send: {}", e.without_url()),
             })?;
 
         let status = resp.status();
         let bytes = resp.bytes().await.map_err(|e| ProviderError::Network {
-            message: format!("read body: {e}"),
+            message: format!("read body: {}", e.without_url()),
         })?;
 
         if !status.is_success() {
@@ -244,11 +244,11 @@ async fn decode_response(
                 .send()
                 .await
                 .map_err(|e| ProviderError::Network {
-                    message: format!("fetch image url: {e}"),
+                    message: format!("fetch image url: {}", e.without_url()),
                 })?;
             let status = r.status();
             let body = r.bytes().await.map_err(|e| ProviderError::Network {
-                message: format!("read image url body: {e}"),
+                message: format!("read image url body: {}", e.without_url()),
             })?;
             if !status.is_success() {
                 return Err(ProviderError::Server {

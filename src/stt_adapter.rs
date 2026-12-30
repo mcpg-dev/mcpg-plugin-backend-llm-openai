@@ -149,12 +149,12 @@ impl SttProviderAdapter for OpenAiSttAdapter {
             .send()
             .await
             .map_err(|e| ProviderError::Network {
-                message: format!("send: {e}"),
+                message: format!("send: {}", e.without_url()),
             })?;
 
         let status = resp.status();
         let bytes = resp.bytes().await.map_err(|e| ProviderError::Network {
-            message: format!("read body: {e}"),
+            message: format!("read body: {}", e.without_url()),
         })?;
 
         if !status.is_success() {
